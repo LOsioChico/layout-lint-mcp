@@ -1,0 +1,46 @@
+{
+  "name": "layout-lint-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that detects visual layout bugs in web pages using DOM analysis — overflow, spacing, typography, touch targets, responsive breakage.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Luis",
+  "bin": {
+    "layout-lint-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "build": "bun build src/index.ts --target=node --outdir dist --format esm --external playwright --external playwright-core --external electron --external chromium-bidi",
+    "start": "node dist/index.js",
+    "check": "NODE_OPTIONS=--max-old-space-size=8192 tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "playwright": "^1.52.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0",
+    "@types/node": "^22.0.0",
+    "bun-types": "latest"
+  },
+  "keywords": [
+    "mcp",
+    "layout",
+    "lint",
+    "css",
+    "visual-testing",
+    "overflow",
+    "responsive",
+    "accessibility",
+    "design",
+    "ui"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/luisferfranco/layout-lint-mcp"
+  }
+}
