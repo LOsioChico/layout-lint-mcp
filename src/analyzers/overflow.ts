@@ -30,7 +30,7 @@ export function analyzeOverflow(excludeSelectors: string[] = []): RawIssue[] {
 
     const baseIssue = {
       tagName,
-      className: el.className || "",
+      className: typeof el.className === "string" ? el.className : (el.className?.baseVal ?? ""),
       id: el.id || undefined,
       dataTestId: el.getAttribute("data-testid") || undefined,
       ariaLabel: el.getAttribute("aria-label") || undefined,

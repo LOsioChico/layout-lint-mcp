@@ -101,7 +101,8 @@ export async function collectResizableElements(page: Page): Promise<WidthRecord[
       if (testId) return `[data-testid=${testId}]`;
       const aria = el.getAttribute("aria-label")?.trim();
       if (aria) return `[aria-label=${aria}]`;
-      const cls = (el.className || "")
+      const classStr = typeof el.className === "string" ? el.className : (el.className?.baseVal ?? "");
+      const cls = classStr
         .split(/\s+/)
         .filter(Boolean)
         .slice(0, 2)

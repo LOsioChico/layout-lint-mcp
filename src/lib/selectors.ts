@@ -21,7 +21,9 @@ export function generateSelector(element: Partial<RawIssue>): string {
   }
 
   const tag = (element.tagName || "div").toLowerCase();
-  const className = (element.className || "")
+  const rawClassName = (element as { className?: string | { baseVal?: string } }).className;
+  const classStr = typeof rawClassName === "string" ? rawClassName : String(rawClassName?.baseVal ?? "");
+  const className = classStr
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, 2)

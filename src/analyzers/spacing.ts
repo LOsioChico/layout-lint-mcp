@@ -48,7 +48,7 @@ export function analyzeSpacing(options?: { gridBase?: number }): RawIssue[] {
         type: "off-grid-spacing",
         severity: "warning",
         tagName,
-        className: el.className || "",
+        className: typeof el.className === "string" ? el.className : (el.className?.baseVal ?? ""),
         id: el.id || undefined,
         dataTestId: el.getAttribute("data-testid") || undefined,
         ariaLabel: el.getAttribute("aria-label") || undefined,
@@ -103,7 +103,8 @@ export function analyzeSpacing(options?: { gridBase?: number }): RawIssue[] {
         type: "inconsistent-sibling-gap",
         severity: "info",
         tagName: parent.tagName.toLowerCase(),
-        className: parent.className || "",
+        className:
+          typeof parent.className === "string" ? parent.className : (parent.className?.baseVal ?? ""),
         id: parent.id || undefined,
         dataTestId: parent.getAttribute("data-testid") || undefined,
         ariaLabel: parent.getAttribute("aria-label") || undefined,
